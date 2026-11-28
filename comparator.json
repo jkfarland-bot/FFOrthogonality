@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FFOrthogonality.trace_root_pow_div_derivative",
+    "FFOrthogonality.coeff_top_modByMonic_eq_trace",
+    "FFOrthogonality.level_low",
+    "FFOrthogonality.CF_eq_sum_levels",
+    "FFOrthogonality.chiP_scalePoly",
+    "FFOrthogonality.level_scale",
+    "FFOrthogonality.charSum_scale",
+    "FFOrthogonality.sumIrr_scale",
+    "FFOrthogonality.selection_conj",
+    "FFOrthogonality.selection",
+    "FFOrthogonality.level_zero",
+    "FFOrthogonality.weilSum_eq",
+    "FFOrthogonality.gaussSum_eq",
+    "FFOrthogonality.sum_monic_psi",
+    "FFOrthogonality.functional_equation",
+    "FFOrthogonality.tau_mul_charSum_top",
+    "FFOrthogonality.functional_equation_K",
+    "FFOrthogonality.level_mellin",
+    "FFOrthogonality.tauK_mul_tauK_inv",
+    "FFOrthogonality.level_duality",
+    "FFOrthogonality.weilK_eq_geo",
+    "FFOrthogonality.level_family"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

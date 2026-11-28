@@ -1,0 +1,16 @@
+name = "FFOrthogonality"
+defaultTargets = ["FFOrthogonality"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "FFOrthogonality"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
