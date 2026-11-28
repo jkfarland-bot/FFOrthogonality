@@ -56,7 +56,7 @@ The same format as MeanPowerResidue:
 - Every target T1 to T10 builds with no `sorry`. The axioms are propext, Classical.choice and Quot.sound.
 - `Challenge.lean` holds 22 statements with the library definitions. `Solution.lean` imports the development.
 - The fully elaborated types (`pp.all`) of the 22 theorems and 24 definitions are byte-identical in the two
-  environments. `lake comparator` has not been run yet; that needs the PC setup used for MeanPowerResidue.
+  environments. `lake comparator` (Palomar script, three kernels) accepts the solution (28 Nov 2026).
 
 ## Not formalized (cited in the paper)
 

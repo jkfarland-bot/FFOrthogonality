@@ -48,7 +48,9 @@ from them, are not checked here.
 - `lake build` builds everything with no `sorry`.
 - The theorems of `Challenge.lean` depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - `scripts/verify-comparator.sh` (from the Palomar template) runs `lake comparator` on `Solution`
-  against `Challenge`. It has not been run on this version yet.
+  against `Challenge`, with the definition bodies compared (`comparator.json` lists no definition
+  holes) and the proofs replayed in the Lean, NanoDa and con-ron kernels. It accepts the solution:
+  "Your solution is okay!" (28 November 2026, Lean v4.35.0, Mathlib v4.35.0).
 
 ## AI assistance
 
