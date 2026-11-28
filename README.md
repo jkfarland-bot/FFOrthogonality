@@ -1,8 +1,9 @@
 # FFOrthogonality
 
-Lean 4 / Mathlib (v4.35.0) formalization of the exact identities behind the function-field orthogonality
-theorem (Theorem B) for the companion C_F of a quartic residue character χ_P, where P runs over the monic
-irreducible polynomials of odd degree d over a finite field F.
+Lean 4 / Mathlib (v4.35.0) proofs of some finite identities used in the proof of the function-field
+orthogonality theorem (Theorem B) for the companion C_F of a quartic residue character χ_P, where P runs
+over the monic irreducible polynomials of odd degree d over a finite field F. Theorem B itself is not
+formalized: its proof also needs l-adic cohomology, which is not in Mathlib.
 
 ## Setting
 
@@ -38,20 +39,21 @@ irreducible polynomials of odd degree d over a finite field F.
 
 ## Not formalized
 
-The l-adic input is cited, not formalized. That is (L3), the Riemann-hypothesis part of (L4), the purity
-statements, the Descent Lemma, and the Betti-number bounds. None of it is in Mathlib.
+Everything that needs l-adic cohomology: (L3), the Riemann-hypothesis part of (L4), the purity
+statements, the Descent Lemma, and the Betti-number bounds. These steps, and the deduction of Theorem B
+from them, are not checked here.
 
 ## Verification
 
 - `lake build` builds everything with no `sorry`.
-- The main theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
-- The fully elaborated types and definition bodies are byte-identical in `Challenge` and in the
-  development. `comparator.json` is set up as in MeanPowerResidue; the `lake comparator` run is pending.
+- The theorems of `Challenge.lean` depend only on `propext`, `Classical.choice` and `Quot.sound`.
+- `scripts/verify-comparator.sh` (from the Palomar template) runs `lake comparator` on `Solution`
+  against `Challenge`. It has not been run on this version yet.
 
 ## AI assistance
 
-The Lean code was written by Claude (Anthropic) under the author's direction. All proofs are
-machine-checked.
+The Lean code was written by Claude (Anthropic) under the author's direction and checked by the Lean
+kernel. No human reviewer has checked the formalization.
 
 ## Author
 
