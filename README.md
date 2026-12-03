@@ -59,7 +59,9 @@ kernel. No human reviewer has checked the formalization.
 
 ## Citing
 
-See `CITATION.cff`. Releases are archived on Zenodo, which assigns each release a DOI.
+See `CITATION.cff`. Releases are archived on Zenodo:
+- version 1.0.0: [10.5281/zenodo.24764963](https://doi.org/10.5281/zenodo.24764963)
+- all versions: [10.5281/zenodo.24764962](https://doi.org/10.5281/zenodo.24764962)
 
 ## Author
 
