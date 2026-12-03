@@ -22,10 +22,12 @@ project:
     monic irreducible P. The l-adic part of the proof (purity, local monodromy, the Descent Lemma, Betti
     bounds) and the deduction of the asymptotic theorem are not formalized.
   authors:
-    - "Joseph S. Farland (ORCID 0009-0007-6809-804X)"
+    - name: "Joseph S. Farland"
+      orcid: "0009-0007-6809-804X"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Joseph S. Farland (ORCID 0009-0007-6809-804X)"
+    - name: "Joseph S. Farland"
+      orcid: "0009-0007-6809-804X"
 
 classification:
   arxiv: ["math.NT"]
