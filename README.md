@@ -57,6 +57,10 @@ from them, are not checked here.
 The Lean code was written by Claude (Anthropic) under the author's direction and checked by the Lean
 kernel. No human reviewer has checked the formalization.
 
+## Paper
+
+J. S. Farland, *Orthogonality of the band-parity companion over F_q[T] in the large-q limit*, preprint, Zenodo, 2026, [10.5281/zenodo.24765078](https://doi.org/10.5281/zenodo.24765078) (all versions: [10.5281/zenodo.24765077](https://doi.org/10.5281/zenodo.24765077)).
+
 ## Citing
 
 See `CITATION.cff`. Releases are archived on Zenodo:
