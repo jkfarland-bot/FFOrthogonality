@@ -1,0 +1,33 @@
+{
+  "title": "FFOrthogonality: a Lean 4 formalization of the finite identities behind the orthogonality of the band-parity companion over F_q[T]",
+  "upload_type": "software",
+  "description": "<p>A Lean 4 / Mathlib formalization of the exact finite identities used in the proof that the band-parity companion C_F and the L-value beta_F = L(1, chi_P) are asymptotically orthogonal over monic irreducible P of fixed odd degree d in F_q[T], q = 5 mod 8, as q tends to infinity.</p><p>Formalized: Euler's identity and coefficient extraction, the decomposition of C_F into level sums, the low levels, root scaling and the selection rule (summed over monic irreducible P), the Gauss-sum lemma, the functional equation for characters nontrivial on F_q^x, the Mellin form of the levels, the duality, and the family formula. Challenge.lean states 22 results against the library definitions; Lean's comparator accepts the proofs (Lean and Mathlib v4.35.0; Lean, NanoDa and con-ron kernels). The theorems depend only on propext, Classical.choice and Quot.sound.</p><p>Not formalized: the l-adic input (purity, local monodromy, the Descent Lemma, Betti-number bounds) and the deduction of the orthogonality theorem from it.</p><p>The Lean code was written by Claude (Anthropic) under the author's direction and checked by the Lean kernel.</p>",
+  "creators": [
+    {
+      "name": "Farland, Joseph S.",
+      "orcid": "0009-0007-6809-804X"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formalization",
+    "function fields",
+    "quartic characters",
+    "Gauss sums",
+    "Weil sums",
+    "functional equation"
+  ],
+  "communities": [
+    { "identifier": "lean-number-theory" }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23796262",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "version": "1.0.0"
+}

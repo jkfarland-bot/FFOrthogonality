@@ -57,6 +57,10 @@ from them, are not checked here.
 The Lean code was written by Claude (Anthropic) under the author's direction and checked by the Lean
 kernel. No human reviewer has checked the formalization.
 
+## Citing
+
+See `CITATION.cff`. Releases are archived on Zenodo, which assigns each release a DOI.
+
 ## Author
 
 Joseph S. Farland (ORCID [0009-0007-6809-804X](https://orcid.org/0009-0007-6809-804X)). Apache-2.0.

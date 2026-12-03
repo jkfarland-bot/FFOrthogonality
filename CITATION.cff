@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "FFOrthogonality: a Lean 4 formalization of the finite identities behind the orthogonality of the band-parity companion over F_q[T]"
+type: software
+authors:
+  - family-names: Farland
+    given-names: Joseph S.
+    orcid: "https://orcid.org/0009-0007-6809-804X"
+version: 1.0.0
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/jkfarland-bot/FFOrthogonality"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - function fields
+  - Gauss sums
