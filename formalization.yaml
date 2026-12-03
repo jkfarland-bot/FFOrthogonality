@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "FFOrthogonality: finite identities behind the orthogonality of the band-parity companion over F_q[T]"
+  description: >-
+    Let q = 5 mod 8, let chi_4 be a quartic character of F_q^x, and let P run over the monic irreducible
+    polynomials of a fixed odd degree d over F_q. Attached to P are the quartic residue character
+    chi_P = chi_4 o N of K_P = F_q[T]/(P), the L-value beta_F = L(1, chi_P), and the band-parity companion
+    C_F, the sum over monic n of degree < d of chi_P(n) eps(lc <n^2>), with <n^2> the remainder of n^2 mod P
+    and eps = chi_4^d. The accompanying paper (Farland 2026, doi:10.5281/zenodo.24765078) proves that the
+    means over P of C_F conj(beta_F)/q^(d-1) and C_F beta_F/q^(d-1) are O_d(q^(-1/2)) as q tends to infinity
+    (for p > d). This project formalizes the exact finite identities on which that proof rests, for an
+    arbitrary finite field and arbitrary multiplicative character: Euler's identity Tr(theta^r / P'(theta)) = [r = d-1]
+    and the resulting coefficient extraction; the decomposition of C_F into level sums L_{k,j} indexed by
+    deg n and deg <n^2>, and the low levels; the Gauss-sum and Weil-sum lemma relating the residue additive
+    character to a trace; the functional equation for the polynomial character sums of every character of
+    K_P^x that is nontrivial on F_q^x, and the norm identity tau(w) tau(w^-1) = w(-1) q^d; the Mellin form
+    of the levels and the duality expressing each level as a sum of unit-projected Weil sums along pairs of
+    monic polynomials; and root scaling P(T) -> a^d P(T/a) with the resulting selection rule for sums over
+    monic irreducible P. The l-adic part of the proof (purity, local monodromy, the Descent Lemma, Betti
+    bounds) and the deduction of the asymptotic theorem are not formalized.
+  authors:
+    - "Joseph S. Farland (ORCID 0009-0007-6809-804X)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland (ORCID 0009-0007-6809-804X)"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T24", "11T55", "11L05"]
+
+sources:
+  - title: "Orthogonality of the band-parity companion over F_q[T] in the large-q limit"
+    authors:
+      - "Joseph S. Farland"
+    id: "doi:10.5281/zenodo.24765078"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24765078"
+    relationship: "formalizes"
+    note: "The compared declarations formalize the exact identities of Sections 2 and 3 of the paper (and the trace form of Proposition 7.1); the paper's l-adic arguments are not formalized."
+    license: "unknown"
+    author_endorsement: "participated"
+  - title: "Mellin duality for the band-parity companion, formalized in Lean"
+    authors:
+      - "Joseph S. Farland"
+    id: "doi:10.5281/zenodo.23796262"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.23796262"
+    relationship: "background"
+    note: "The integer setting whose function-field analogue is formalized here."
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.23796262"
+    relationship: "independent"
+    note: "Lean formalization of the Mellin duality for the band-parity companion over the integers, by the same author; no code is shared."
+
+status:
+  scope: >-
+    Formalized, for any finite field F, any multiplicative character chi of F with values in C, and P monic
+    (irreducible where needed), with K_P = AdjoinRoot P: Euler's identity and coefficient extraction; C_F as
+    the sum of the level sums; the low levels and the vanishing of the levels L_{k,0}; the Gauss-sum and
+    Weil-sum lemma; the additive step; the functional equation (for chi_P and for every character of K_P^x
+    nontrivial on F^x); the norm identity for Gauss sums; the Mellin form of the levels; the duality, stated in
+    the division-free form q^(2d) L_{k,j} = q^(k+j) g(eps^-3) g(eps) sum chibar_P(m2) W_eps(m1/m2^2), assuming
+    eps and eps^3 nontrivial on F^x; the family formula; root scaling of levels and of the coefficients of
+    L(u, chi_P); and the selection rules for sums over monic irreducible P of degree d (d odd, chi taking a value
+    whose square is -1). Not formalized: the Riemann hypothesis for L(u, chi_P), the pointwise bounds,
+    the unit-line sheaf and its purity, the local monodromy computations, the Descent Lemma, Katz's Betti bounds,
+    and the deduction of the orthogonality theorem (the paper's Theorem 1.2). The formalization therefore does
+    not prove the asymptotic statement; it certifies the finite algebraic reductions that the proof uses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (Anthropic) agent session with a Linux workspace"
+      tool_setup: "The agent wrote all Lean code, ran lake build and the Lean compiler for feedback, generated Challenge.lean and comparator.json from the sources with a script, and ran the axiom audit. The author directed the work, chose what to formalize, and ran the pinned comparator check (scripts/verify-comparator.sh) on his own Linux machine."
+      cost:
+        wall_time: "about two days of agent sessions (27 to 28 November 2026)"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace for development; local Linux machine for the comparator check"
+      prompting_notes: "High-level direction from the author, for example 'do the Lean proof as much as possible before beginning the paper'; the agent chose the decomposition into lemmas and iterated against compiler errors."
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics (the paper) was developed by the author with Claude as an assistant. The Lean
+    development was written by Claude under the author's direction and checked by the Lean kernel; the
+    Challenge statements were generated from the development by a script that keeps every definition and
+    replaces each selected theorem's proof by sorry, so the definitions and statements are byte-identical to
+    those of the development. No human has reviewed the Lean proofs line by line.
+
+fidelity:
+  divergences: >-
+    Several statements are more general than in the paper: arbitrary finite field and arbitrary character
+    instead of q = 5 mod 8 and a quartic character; the functional equation for every character of K_P^x
+    nontrivial on F^x; the selection rule assumes only that chi takes a value whose square is -1. The duality is
+    stated without division (multiplied through by q^(2d) and with g(eps^-3) g(eps) in place of the paper's
+    g(epsbar)^(-2) q^2). The family formula is the trace-function form of Proposition 7.1, before the trace
+    function is identified with a sheaf. No other divergences are known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The author compared the Challenge statements with the paper's statements (Table 1 of the paper lists the
+    correspondence). The comparator passed with the definition bodies compared and the proofs replayed in the
+    Lean, NanoDa and con-ron kernels. The paper has not been peer reviewed, and no independent reviewer has
+    checked the formalization.
+
+alignment:
+  namespace: "FFOrthogonality"
+  statements:
+    - source: "Lemma 2.1 (Euler), first part"
+      lean: "FFOrthogonality.trace_root_pow_div_derivative"
+      module: "FFOrthogonality.Euler"
+      status: "proved"
+      note: "Tr(theta^r / P'(theta)) = [r = d-1] for r < d."
+    - source: "Lemma 2.1 (Euler), coefficient extraction"
+      lean: "FFOrthogonality.coeff_top_modByMonic_eq_trace"
+      module: "FFOrthogonality.Euler"
+      status: "proved"
+      note: "The coefficient of T^(d-1) in g mod P is Tr(g(theta)/P'(theta))."
+    - source: "Lemma 3.2(1) (low levels)"
+      lean: "FFOrthogonality.level_low"
+      module: "FFOrthogonality.LowLevels"
+      status: "proved"
+      note: "If 2k < d the level L_{k,j} vanishes for j != 2k."
+    - source: "Lemma 3.2(2)"
+      lean: "FFOrthogonality.level_zero"
+      module: "FFOrthogonality.LevelZero"
+      status: "proved"
+      note: "L_{k,0} = 0 for 1 <= k < d and P irreducible."
+    - source: "Section 3, decomposition of C_F into levels"
+      lean: "FFOrthogonality.CF_eq_sum_levels"
+      module: "FFOrthogonality.Decomposition"
+      status: "proved"
+      note: "C_F is the sum of the L_{k,j} over 0 <= k, j < d."
+    - source: "Proposition 3.7 (root scaling), character part"
+      lean: "FFOrthogonality.chiP_scalePoly"
+      module: "FFOrthogonality.Scaling"
+      status: "proved"
+      note: "chi_{P_a}(n_a) = chi(a)^(kd) chi_P(n)."
+    - source: "Proposition 3.7 (root scaling), levels"
+      lean: "FFOrthogonality.level_scale"
+      module: "FFOrthogonality.Scaling"
+      status: "proved"
+      note: "Scaling law for L_{k,j}."
+    - source: "Proposition 3.7 (root scaling), coefficients of L(u, chi_P)"
+      lean: "FFOrthogonality.charSum_scale"
+      module: "FFOrthogonality.Scaling"
+      status: "proved"
+      note: "a_l(chi_{P_a}) = chi(a)^(dl) a_l(chi_P)."
+    - source: "Proof of Corollary 3.8, reindexing"
+      lean: "FFOrthogonality.sumIrr_scale"
+      module: "FFOrthogonality.Selection"
+      status: "proved"
+      note: "P -> P_a permutes the monic irreducible polynomials of degree d."
+    - source: "Corollary 3.8 (selection rule), conjugate form"
+      lean: "FFOrthogonality.selection_conj"
+      module: "FFOrthogonality.Selection"
+      status: "proved"
+      note: "The sum over P of L_{k,j} conj(a_l) vanishes unless 4 | 3k - j - l; assumes d odd and chi(a)^2 = -1 for some a."
+    - source: "Corollary 3.8 (selection rule)"
+      lean: "FFOrthogonality.selection"
+      module: "FFOrthogonality.Selection"
+      status: "proved"
+      note: "The sum over P of L_{k,j} a_l vanishes unless 4 | 3k - j + l."
+    - source: "Lemma 2.3, Weil sums"
+      lean: "FFOrthogonality.weilSum_eq"
+      module: "FFOrthogonality.Gauss"
+      status: "proved"
+      note: "Weil sums with the residue additive character written through the trace."
+    - source: "Lemma 2.3, Gauss sums"
+      lean: "FFOrthogonality.gaussSum_eq"
+      module: "FFOrthogonality.Gauss"
+      status: "proved"
+      note: "The same for Gauss sums."
+    - source: "Lemma 2.7 (additive step)"
+      lean: "FFOrthogonality.sum_monic_psi"
+      module: "FFOrthogonality.FunctionalEquation"
+      status: "proved"
+      note: "Sum of the residue additive character over monic polynomials of a given degree."
+    - source: "Theorem 2.8 (functional equation), for chi_P"
+      lean: "FFOrthogonality.functional_equation"
+      module: "FFOrthogonality.FunctionalEquation"
+      status: "proved"
+      note: "Functional equation for the coefficients of L(u, chi_P)."
+    - source: "Corollary 2.9 (first form)"
+      lean: "FFOrthogonality.tau_mul_charSum_top"
+      module: "FFOrthogonality.FunctionalEquation"
+      status: "proved"
+      note: "The top coefficient a_{d-1}(chi_P) in terms of the Gauss sum."
+    - source: "Theorem 2.8 (functional equation), general characters"
+      lean: "FFOrthogonality.functional_equation_K"
+      module: "FFOrthogonality.GeneralFE"
+      status: "proved"
+      note: "For every character of K_P^x that is nontrivial on F^x."
+    - source: "Proposition 3.4 (Mellin form of the levels, a = 1)"
+      lean: "FFOrthogonality.level_mellin"
+      module: "FFOrthogonality.Mellin"
+      status: "proved"
+      note: "(q^d - 1) L_{k,j} = (q - 1) times the sum over odd characters of a_k(chi_P phi^2) a_j(phi^-1)."
+    - source: "Lemma 2.6(2)"
+      lean: "FFOrthogonality.tauK_mul_tauK_inv"
+      module: "FFOrthogonality.Duality"
+      status: "proved"
+      note: "tau(w) tau(w^-1) = w(-1) q^d for w nontrivial."
+    - source: "Theorem 3.5 (duality)"
+      lean: "FFOrthogonality.level_duality"
+      module: "FFOrthogonality.Duality"
+      status: "adapted"
+      note: "Division-free form q^(2d) L_{k,j} = q^(k+j) g(eps^-3) g(eps) sum chibar_P(m2) W_eps(m1/m2^2); equivalent to the paper's statement since g(eps)^2 g(epsbar)^2 = q^2."
+    - source: "Lemma 2.3, Weil sums in K_P"
+      lean: "FFOrthogonality.weilK_eq_geo"
+      module: "FFOrthogonality.Duality"
+      status: "proved"
+      note: "Weil sums over K_P written through the trace, as used in the family formula."
+    - source: "Proposition 7.1 (trace form)"
+      lean: "FFOrthogonality.level_family"
+      module: "FFOrthogonality.Duality"
+      status: "adapted"
+      note: "The duality with each Weil sum rewritten through Lemma 2.3: the arithmetic content of Proposition 7.1 before the trace function is identified with a sheaf."
+
+acknowledgements: "Lean 4 and Mathlib; the Palomar template's comparator scripts; Lean FRO's Comparator, NanoDa and con-ron kernels."
